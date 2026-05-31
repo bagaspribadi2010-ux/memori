@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bioskop Kenangan</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#090909;
+color:#f5e6c8;
+overflow-x:hidden;
+}
+
+/* ==========================
+   OPENING CURTAIN
+========================== */
+
+#opening{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:9999;
+background:black;
+overflow:hidden;
+}
+
+.curtain{
+position:absolute;
+top:0;
+width:50%;
+height:100%;
+background:linear-gradient(
+90deg,
+#4d0000,
+#7a0012,
+#5a0000
+);
+transition:2.5s ease;
+}
+
+.left{
+left:0;
+border-right:2px solid #d4af37;
+}
+
+.right{
+right:0;
+border-left:2px solid #d4af37;
+}
+
+.open .left{
+transform:translateX(-100%);
+}
+
+.open .right{
+transform:translateX(100%);
+}
+
+.welcome{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+z-index:10;
+}
+
+.welcome h1{
+font-size:2rem;
+color:#d4af37;
+text-shadow:0 0 20px #d4af37;
+}
+
+.welcome p{
+margin-top:10px;
+font-size:.9rem;
+}
+
+/* ==========================
+ HEADER
+========================== */
+
+header{
+padding:25px;
+text-align:center;
+background:#120909;
+border-bottom:2px solid #d4af37;
+}
+
+header h1{
+color:#d4af37;
+font-size:2rem;
+}
+
+/* ==========================
+ FILM STRIP
+========================== */
+
+.gallery-section{
+padding:20px;
+}
+
+.film-strip{
+display:flex;
+overflow-x:auto;
+gap:15px;
+padding:20px;
+scroll-behavior:smooth;
+background:#000;
+border-top:15px solid #111;
+border-bottom:15px solid #111;
+}
+
+.film-strip::-webkit-scrollbar{
+display:none;
+}
+
+.frame{
+min-width:120px;
+height:180px;
+border:8px solid #111;
+position:relative;
+cursor:pointer;
+overflow:hidden;
+}
+
+.frame img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.3s;
+}
+
+.frame:hover img{
+transform:scale(1.05);
+}
+
+.frame::before,
+.frame::after{
+content:'';
+position:absolute;
+top:0;
+width:12px;
+height:100%;
+background:
+repeating-linear-gradient(
+to bottom,
+white 0 12px,
+transparent 12px 24px
+);
+}
+
+.frame::before{
+left:-12px;
+}
+
+.frame::after{
+right:-12px;
+}
+
+/* ==========================
+ DETAIL FOTO
+========================== */
+
+.detail-card{
+margin:20px;
+background:#1b1111;
+border:2px solid #d4af37;
+border-radius:15px;
+overflow:hidden;
+}
+
+.detail-card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.detail-content{
+padding:20px;
+}
+
+.detail-content h2{
+color:#d4af37;
+margin-bottom:10px;
+}
+
+/* ==========================
+ QUOTES
+========================== */
+
+.quotes{
+padding:20px;
+}
+
+.quotes h2{
+text-align:center;
+margin-bottom:20px;
+color:#d4af37;
+}
+
+.quote-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.quote{
+background:#f5e6c8;
+color:#222;
+padding:15px;
+border-radius:10px;
+transform:rotate(-2deg);
+}
+
+/* ==========================
+ VINYL PLAYER
+========================== */
+
+.player{
+padding:30px 20px;
+text-align:center;
+}
+
+.vinyl-container{
+position:relative;
+width:250px;
+height:250px;
+margin:auto;
+}
+
+.vinyl{
+width:100%;
+height:100%;
+border-radius:50%;
+background:
+radial-gradient(circle,#111 0%,#000 70%);
+border:8px solid #222;
+position:absolute;
+animation:spin 6s linear infinite;
+animation-play-state:paused;
+}
+
+.vinyl.playing{
+animation-play-state:running;
+}
+
+.album{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90px;
+height:90px;
+border-radius:50%;
+overflow:hidden;
+border:4px solid #d4af37;
+z-index:2;
+}
+
+.album img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.controls{
+margin-top:20px;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+border:none;
+border-radius:30px;
+background:#d4af37;
+cursor:pointer;
+font-weight:bold;
+}
+
+audio{
+width:100%;
+margin-top:15px;
+}
+
+/* ==========================
+ FOOTER
+========================== */
+
+footer{
+text-align:center;
+padding:30px;
+color:#d4af37;
+}
+
+@keyframes spin{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(360deg);
+}
+}
+</style>
+</head>
+<body>
+
+<div id="opening">
+<div class="welcome">
+<h1>🎬 BIOSKOP KENANGAN</h1>
+<p>Every Memory Has A Story</p>
+</div>
+
+<div class="curtain left"></div>
+<div class="curtain right"></div>
+</div>
+
+<header>
+<h1>🎞️ Kenangan Kita</h1>
+<p>Setiap foto adalah cerita yang tak terlupakan</p>
+</header>
+
+<section class="gallery-section">
+
+<div class="film-strip">
+
+<div class="frame" onclick="showPhoto(0)">
+<img src="foto1.jpg">
+</div>
+
+<div class="frame" onclick="showPhoto(1)">
+<img src="foto2.jpg">
+</div>
+
+<div class="frame" onclick="showPhoto(2)">
+<img src="foto3.jpg">
+</div>
+
+<div class="frame" onclick="showPhoto(3)">
+<img src="foto4.jpg">
+</div>
+
+<div class="frame" onclick="showPhoto(4)">
+<img src="foto5.jpg">
+</div>
+
+<div class="frame" onclick="showPhoto(5)">
+<img src="foto6.jpg">
+</div>
+
+<div class="frame" onclick="showPhoto(6)">
+<img src="foto7.jpg">
+</div>
+
+<div class="frame" onclick="showPhoto(7)">
+<img src="foto8.jpg">
+</div>
+
+</div>
+
+<div class="detail-card">
+
+<img id="mainPhoto" src="foto1.jpg">
+
+<div class="detail-content">
+<h2 id="place">Bandung</h2>
+<p id="date">14 Februari 2024</p>
+<br>
+<p id="story">
+Hari pertama kita jalan bersama.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="quotes">
+
+<h2>💌 Kumpulan Kata</h2>
+
+<div class="quote-grid">
+
+<div class="quote">
+"Setiap foto adalah adegan yang tidak akan terulang."
+</div>
+
+<div class="quote">
+"Cerita terbaik selalu punya soundtrack."
+</div>
+
+<div class="quote">
+"Kenangan tidak pernah benar-benar pergi."
+</div>
+
+<div class="quote">
+"Waktu berlalu, foto tetap bercerita."
+</div>
+
+</div>
+
+</section>
+
+<section class="player">
+
+<h2 style="margin-bottom:20px;color:#d4af37;">
+💿 Playlist Kenangan
+</h2>
+
+<div class="vinyl-container">
+
+<div class="vinyl" id="vinyl"></div>
+
+<div class="album">
+<img src="album.jpg">
+</div>
+
+</div>
+
+<div class="controls">
+<button onclick="playMusic()">▶ Play</button>
+<button onclick="pauseMusic()">⏸ Pause</button>
+</div>
+
+<audio id="audio" src="lagu.mp3" controls></audio>
+
+</section>
+
+<footer>
+<h2>🎥 THE END</h2>
+<p>Terima kasih sudah menjadi bagian dari cerita ini ❤️</p>
+</footer>
+
+<script>
+
+const memories = [
+
+{
+img:"foto1.jpg",
+place:"Bandung",
+date:"14 Februari 2024",
+story:"Hari pertama kita jalan bersama."
+},
+
+{
+img:"foto2.jpg",
+place:"Braga",
+date:"22 Februari 2024",
+story:"Malam yang penuh tawa."
+},
+
+{
+img:"foto3.jpg",
+place:"Lembang",
+date:"10 Maret 2024",
+story:"Menikmati pemandangan sore."
+},
+
+{
+img:"foto4.jpg",
+place:"Dago",
+date:"15 April 2024",
+story:"Ngopi sambil ngobrol lama."
+},
+
+{
+img:"foto5.jpg",
+place:"Pantai",
+date:"20 Mei 2024",
+story:"Menunggu matahari tenggelam."
+},
+
+{
+img:"foto6.jpg",
+place:"Mall",
+date:"5 Juni 2024",
+story:"Foto random yang jadi favorit."
+},
+
+{
+img:"foto7.jpg",
+place:"Gunung",
+date:"15 Juli 2024",
+story:"Perjalanan yang melelahkan tapi seru."
+},
+
+{
+img:"foto8.jpg",
+place:"Bioskop",
+date:"1 Agustus 2024",
+story:"Film favorit yang ditonton bersama."
+}
+
+];
+
+function showPhoto(index){
+
+document.getElementById("mainPhoto").src =
+memories[index].img;
+
+document.getElementById("place").innerText =
+memories[index].place;
+
+document.getElementById("date").innerText =
+memories[index].date;
+
+document.getElementById("story").innerText =
+memories[index].story;
+
+}
+
+const audio =
+document.getElementById("audio");
+
+const vinyl =
+document.getElementById("vinyl");
+
+function playMusic(){
+audio.play();
+vinyl.classList.add("playing");
+}
+
+function pauseMusic(){
+audio.pause();
+vinyl.classList.remove("playing");
+}
+
+audio.addEventListener("play",()=>{
+vinyl.classList.add("playing");
+});
+
+audio.addEventListener("pause",()=>{
+vinyl.classList.remove("playing");
+});
+
+window.onload=()=>{
+
+setTimeout(()=>{
+
+document.getElementById("opening")
+.classList.add("open");
+
+setTimeout(()=>{
+document.getElementById("opening")
+.style.display="none";
+},2500);
+
+},1500);
+
+};
+
+</script>
+
+</body>
+</html>
