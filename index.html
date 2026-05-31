@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinema Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        linear-gradient(
+            rgba(40,0,0,0.65),
+            rgba(20,0,0,0.85)
+        ),
+        url('https://cdn.phototourl.com/free/2026-05-31-e13d9051-70ef-4c81-b223-727c84afdd9a.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+/* Liquid Glass */
+.login-box{
+    position:relative;
+    width:380px;
+    padding:35px;
+
+    background:rgba(120,0,0,0.18);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:25px;
+
+    box-shadow:
+        0 0 35px rgba(255,0,0,0.25),
+        0 8px 32px rgba(0,0,0,0.4),
+        inset 0 1px 1px rgba(255,255,255,0.2);
+
+    overflow:hidden;
+}
+
+.login-box::before{
+    content:'';
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.08);
+
+    top:-80px;
+    left:-80px;
+
+    filter:blur(30px);
+}
+
+.logo{
+    text-align:center;
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+h2{
+    color:#ffffff;
+    text-align:center;
+    margin-bottom:25px;
+    letter-spacing:2px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    color:#f0f0f0;
+    margin-bottom:6px;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.15);
+    color:white;
+}
+
+.input-group input::placeholder{
+    color:#ddd;
+}
+
+button{
+    width:100%;
+    padding:12px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#b30000;
+    color:white;
+
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#e60000;
+    transform:translateY(-2px);
+}
+
+.message{
+    margin-top:15px;
+    text-align:center;
+    color:#ffd700;
+}
+
+.footer{
+    margin-top:20px;
+    text-align:center;
+    color:#cccccc;
+    font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+
+    <div class="logo">🎬</div>
+
+    <h2>CINEMA LOGIN</h2>
+
+    <form id="loginForm">
+
+        <div class="input-group">
+            <label>Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Masukkan username">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password">
+        </div>
+
+        <button type="submit">
+            MASUK
+        </button>
+
+        <div id="message" class="message"></div>
+
+    </form>
+
+    <div class="footer">
+        © 2026 Cinema Ticket System
+    </div>
+
+</div>
+
+<script>
+document
+.getElementById("loginForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const username =
+    document.getElementById("username").value;
+
+    const password =
+    document.getElementById("password").value;
+
+    const message =
+    document.getElementById("message");
+
+    // DAFTAR AKUN
+    const users = [
+        { user: "Agaryss", pass: "Garyss" },
+        { user: "1dle123", pass: "kopi123^" }
+    ];
+
+    // CEK LOGIN
+    const valid = users.find(
+        u => u.user === username && u.pass === password
+    );
+
+    if(!username || !password){
+        message.style.color = "#FFD700";
+        message.textContent = "Username dan Password wajib diisi!";
+        return;
+    }
+
+    if(valid){
+    message.style.color = "#00ff99";
+    message.textContent = "Login berhasil! Masuk ke cinema...";
+
+    setTimeout(()=>{
+        window.location.href = "dashboard.html";
+    }, 1000);
+}
+});
+</script>
+
+</body>
+</html>
+```
